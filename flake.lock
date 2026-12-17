@@ -1,0 +1,63 @@
+{
+  "nodes": {
+    "cli": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793091607,
+        "narHash": "sha256-+Pu1xod8AKToxRTWICxjCBHlnkF0vEFGYFwXfhc9ckk=",
+        "owner": "kcl-lang",
+        "repo": "cli",
+        "rev": "861462d8693a999384c90d2db664fa6adfa24ef7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kcl-lang",
+        "ref": "v0.13.3",
+        "repo": "cli",
+        "type": "github"
+      }
+    },
+    "kcl-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796723144,
+        "narHash": "sha256-3OKIFiGmApt3pwBQddIQzz7KWRS6RapEeQ4QI0cxIUg=",
+        "owner": "kcl-lang",
+        "repo": "kcl",
+        "rev": "ebd6893bc8bdb00fe367f010320db01c01238746",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kcl-lang",
+        "ref": "v0.13.4",
+        "repo": "kcl",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "cli": "cli",
+        "kcl-src": "kcl-src",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
