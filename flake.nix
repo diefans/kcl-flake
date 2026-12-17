@@ -31,10 +31,16 @@
         let
           pkgs = import nixpkgs { inherit system; };
           cliVersion = "0.13.3";
-          # kcl-lang.io/lib trusts a cached engine only when kcl.version equals
-          # the lib version embedded in the CLI; otherwise it overwrites the
-          # engine with its own copy. Read that version from cli's go.mod.
-          libVersion = builtins.head (builtins.match ".*kcl-lang\\.io/lib v([0-9]+\\.[0-9]+\\.[0-9]+).*" (builtins.replaceStrings ["\n"] [" "] (builtins.readFile (cli + "/go.mod"))));
+          # cli v0.13.3 ships go.mod pinned to kcl-lang.io/lib v0.13.2; the
+          # patched cli-go.mod/cli-go.sum bump kcl-go and lib to v0.13.4 so the
+          # CLI's loader token matches the repo-built 0.13.4 engine.
+          libVersion = builtins.head (builtins.match ".*kcl-lang\\.io/lib v([0-9]+\\.[0-9]+\\.[0-9]+).*" (builtins.replaceStrings ["\n"] [" "] (builtins.readFile ./cli-go.mod)));
+          cliSrc = pkgs.runCommand "kcl-cli-${cliVersion}-src" { } ''
+            cp -r ${cli} $out
+            chmod -R u+w $out
+            cp ${./cli-go.mod} $out/go.mod
+            cp ${./cli-go.sum} $out/go.sum
+          '';
           src = kcl-src;
           # nixpkgs cargoBuildHook always passes `--target <triple>`, which would
           # put artifacts under target/<triple>/release/; keep a plain host build
@@ -81,8 +87,8 @@
             pname = "kcl";
             inherit cliVersion;
             version = cliVersion;
-            src = cli;
-            vendorHash = "sha256-8QiD87wJfUVfQp9B0wMGNhvZIcLzPDDhFaV5sFvx7wA=";
+            src = cliSrc;
+            vendorHash = "sha256-DtzI/5kfd+XEdWcUZEfuUGBS41HvZxG775fEKdRdhH0=";
             subPackages = [ "cmd/kcl" ];
             nativeBuildInputs = [ pkgs.makeWrapper ];
             ldflags = [
